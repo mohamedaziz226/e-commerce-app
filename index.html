@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Title & Favicon -->
+    <title>Ridex - Your Ultimate Shopping Destination</title>
+    <link rel="icon" type="image/svg+xml" href="/ridex-favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/ridex-favicon.png" />
+    <link rel="apple-touch-icon" href="/ridex-apple-touch-icon.png" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Ridex - Shop the latest products with amazing discounts. Your trusted e-commerce platform for quality products and excellent customer service." />
+    <meta name="keywords" content="e-commerce, online shopping, Ridex, discount, products, shopping cart" />
+    <meta name="author" content="Ridex" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ridex.com/" />
+    <meta property="og:title" content="Ridex - Your Ultimate Shopping Destination" />
+    <meta property="og:description" content="Shop the latest products with amazing discounts on Ridex" />
+    <meta property="og:image" content="/ridex-og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ridex.com/" />
+    <meta property="twitter:title" content="Ridex - Your Ultimate Shopping Destination" />
+    <meta property="twitter:description" content="Shop the latest products with amazing discounts on Ridex" />
+    <meta property="twitter:image" content="/ridex-og-image.png" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ea580c" />
+    <meta name="msapplication-TileColor" content="#ea580c" />
+    
+    <!-- Google Fonts (Optional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Development Script -->
+    <script src="http://localhost:8097"></script>
+    
+    <!-- Inline Critical CSS -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        background: #eee;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      
+      #root {
+        min-height: 100vh;
+        background-color: #eee;
+      }
+      
+      /* Loading Animation */
+      .loader {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #ea580c;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        z-index: 9999;
+      }
+      
+      @keyframes spin {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+      
+      /* Hide loader when app loads */
+      .loaded .loader {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Spinner -->
+    <div class="loader"></div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- Main Script -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Remove loader when app loads -->
+    <script>
+      window.addEventListener('load', () => {
+        document.body.classList.add('loaded');
+      });
+    </script>
+  </body>
+</html>
