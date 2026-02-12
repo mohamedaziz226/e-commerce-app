@@ -3,17 +3,30 @@ import { close, dash, down, down2, up, prodct, latest, best,
    game, technology, informatic, sport, setting, help, client } from '../../assets/Shareimg';
 import { Link } from 'react-router-dom';
 
+interface SideBarProps {
+  user?: {
+    id: number;
+    name: string;
+    email: string;
+    role: 'Admin' | 'User';
+    avatar?: string;
+  } | null;
+  onLogout: () => void;
+}
+
 const SideBar = () => {
   const [user_name, setUser_name] = useState("Aziz Zairi");
   const [log_state, setLog_state] = useState("log out");
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const close_sidebar = useRef<HTMLDivElement>(null);
 
-  const side_list = [
-    { PIC: dash, NAME: "Dashboard", LINK: "dashboard", badge: null },
-    { PIC: best, NAME: "Best Sale", LINK: "best sale", badge: "🔥" },
-    { PIC: latest, NAME: "Latest News", LINK: "latest news", badge: "NEW" },
-  ];
+  // Ajoutez ceci dans vos liens de navigation
+const side_list = [
+  { PIC: dash, NAME: "Dashboard", LINK: "dashboard", badge: null },
+  { PIC: best, NAME: "Best Sale", LINK: "best sale", badge: "🔥" },
+  { PIC: latest, NAME: "Latest News", LINK: "latest news", badge: "NEW" },
+  { PIC: setting, NAME: "Admin Panel", LINK: "admin", badge: "👑" }, // NOUVEAU
+];
 
   const product_categories = [
     { PIC: informatic, NAME: "Informatic", LINK: "/informatic", color: "blue" },

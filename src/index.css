@@ -230,5 +230,6 @@
             .refreshBtn{
                 @apply text-blue-800 font-bold text-sm hover:scale-110 max-sm:hidden;
             }
+            
         
  }
